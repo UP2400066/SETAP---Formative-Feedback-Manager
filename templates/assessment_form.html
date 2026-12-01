@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="main">
+    <section class="section">
+        <h1>Create New Assessment</h1>
+        <p>Enter the details for the new assessment below.</p>
+
+        <form method="POST">
+            <label>Assessment Title</label>
+            <input type="text" name="title" placeholder="e.g. Programming Assignment" required>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe the assessment..." required></textarea>
+
+            <label>Deadline</label>
+            <input type="date" name="deadline" required>
+
+            <button type="submit">Save Assessment</button>
+        </form>
+
+        <p><a href="/">Back to Dashboard</a></p>
+    </section>
+</div>
+
+</body>
+</html>

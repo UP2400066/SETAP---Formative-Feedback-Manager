@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formative Feedback Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Formative Feedback</div>
+        <a href="/" class="nav-item active">Dashboard</a>
+        <a href="/assessments" class="nav-item">Assessments</a>
+        <div class="nav-item">Marking Criteria</div>
+        <div class="nav-item">Student Feedback</div>
+    </aside>
+
+    <main class="main">
+
+        <header class="header">
+            <h1>Dashboard</h1>
+            <p>Welcome to your Formative Feedback Management System.</p>
+        </header>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Assessments</h3>
+                <h2>3</h2>
+                <p>Assessments created</p>
+            </div>
+
+            <div class="card">
+                <h3>Feedback Completed</h3>
+                <h2>12</h2>
+                <p>Feedback records entered</p>
+            </div>
+
+            <div class="card">
+                <h3>Awaiting Feedback</h3>
+                <h2>8</h2>
+                <p>Feedback still to be completed</p>
+            </div>
+
+        </div>
+        
+        <section class="section">
+            <h2>Assessment Overview</h2>
+
+            <a href="/assessments/new" class="button">+ Create Assessment</a>
+
+            {% if assessments %}
+                {% for assessment in assessments %}
+                    <div class="assessment">
+                        <div>
+                            <strong>{{ assessment.title }}</strong>
+                            <p>{{ assessment.description }}</p>
+                            <p>Deadline: {{ assessment.deadline }}</p>
+                        </div>
+                        <span class="status">Created</span>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No assessments yet. Create your first assessment!</p>
+            {% endif %}
+        </section>
+
+
+            <div class="assessment">
+                <div>
+                    <strong>Programming Assignment</strong>
+                    <p>Python programming coursework</p>
+                </div>
+                <span class="status">In Progress</span>
+            </div>
+
+            <div class="assessment">
+                <div>
+                    <strong>Database Design</strong>
+                    <p>Database modelling and SQL</p>
+                </div>
+                <span class="status completed">Completed</span>
+            </div>
+
+            <div class="assessment">
+                <div>
+                    <strong>Web Development Project</strong>
+                    <p>Website design and development</p>
+                </div>
+                <span class="status">In Progress</span>
+            </div>
+
+        </section>
+
+        <section class="section">
+            <h2>Recent Activity</h2>
+            <div class="assessment">
+                <div>
+                    <strong>Feedback recorded</strong>
+                    <p>Programming Assignment — Sample activity</p>
+                </div>
+            </div>
+
+            <div class="assessment">
+                <div>
+                    <strong>Assessment created</strong>
+                    <p>Web Development Project — Sample activity</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

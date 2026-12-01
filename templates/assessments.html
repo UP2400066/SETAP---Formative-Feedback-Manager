@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Formative Feedback</div>
+
+        <a href="/" class="nav-item">Dashboard</a>
+        <a href="/assessments" class="nav-item active">Assessments</a>
+        <div class="nav-item">Marking Criteria</div>
+        <div class="nav-item">Student Feedback</div>
+    </aside>
+
+    <main class="main">
+
+        <header class="header">
+            <h1>Assessments</h1>
+            <p>View and manage your assessments.</p>
+        </header>
+
+        <section class="section">
+
+            <a href="/assessments/new" class="button">+ Create Assessment</a>
+
+            {% if assessments %}
+
+                {% for assessment in assessments %}
+
+                    <div class="assessment">
+                        <div>
+                            <strong>{{ assessment.title }}</strong>
+                            <p>{{ assessment.description }}</p>
+                            <p>Deadline: {{ assessment.deadline }}</p>
+                        </div>
+
+                        <span class="status">Created</span>
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No assessments have been created yet.</p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
