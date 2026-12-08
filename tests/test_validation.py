@@ -34,7 +34,7 @@ def accepts(validator, *args):
         ("a" * 17, True),  # in range
         ("a" * 30, True),  # upper boundary
         ("a" * 31, False),  # above upper boundary
-        ("    ab    ", False),  # spaces are trimmed 
+        ("    ab    ", False),  # spaces are trimmed first
         (None, False),  # wrong type
         (12345, False),  # wrong type
     ],

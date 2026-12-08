@@ -4,6 +4,10 @@ Add an entry whenever a tool or approach is actually tried. Short entries are ok
 was tried, what went wrong or worked, and what was decided afterwards
 
 ## Entry template
+Add an entry whenever a tool or approach is actually tried. Short entries are fine, but include what
+was tried, what went wrong or worked, and what was decided afterwards.
+
+## basic template
 
 ### Trial N: [tool or question]
 - Date and person: [  ]
