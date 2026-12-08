@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formative Feedback Manager</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Formative Feedback Manager</h1>
+    <nav aria-label="Account">
+      <span id="who"></span>
+      <button id="logout" hidden>Log out</button>
+    </nav>
+  </header>
+
+  <p id="message" role="status" aria-live="polite"></p>
+
+  <main>
+    <section id="auth" aria-labelledby="auth-title">
+      <h2 id="auth-title">Log in or register</h2>
+      <form id="auth-form">
+        <label for="username">Username</label>
+        <input id="username" autocomplete="username" required minlength="5" maxlength="30">
+        <label for="email">Email (registration only)</label>
+        <input id="email" type="email" autocomplete="email">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required minlength="8">
+        <button type="submit" id="login">Log in</button>
+        <button type="button" id="register">Register as student</button>
+      </form>
+    </section>
+
+    <section id="coordinator" hidden aria-labelledby="coord-title">
+      <h2 id="coord-title">Create an assessment</h2>
+      <form id="assessment-form">
+        <label for="title">Title</label>
+        <input id="title" required minlength="3" maxlength="100">
+        <label for="description">Description</label>
+        <textarea id="description" maxlength="1000"></textarea>
+        <label for="deadline">Deadline</label>
+        <input id="deadline" type="datetime-local" required>
+        <label for="criteria">Criteria (one per line: name, maximum mark)</label>
+        <textarea id="criteria" placeholder="Process description, 15&#10;User requirements, 5"></textarea>
+        <button type="submit">Create assessment</button>
+      </form>
+    </section>
+
+    <section id="assessments" hidden aria-labelledby="list-title">
+      <h2 id="list-title">Assessments</h2>
+      <ul id="assessment-list"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
