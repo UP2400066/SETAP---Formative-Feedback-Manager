@@ -1,6 +1,5 @@
 """Input checks used by the app and kept separate from the Flask routes."""
 import re
-import typing as t
 
 class ValidationError(ValueError):
     """Raised when input breaks a rule. The message is safe to show the user."""

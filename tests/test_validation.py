@@ -1,4 +1,4 @@
-"""Checks for user input and validation boundaries."""
+"""Checks for user input and validation boundaries"""
 from datetime import datetime, timedelta
 
 import pytest
@@ -34,7 +34,7 @@ def accepts(validator, *args):
         ("a" * 17, True),  # in range
         ("a" * 30, True),  # upper boundary
         ("a" * 31, False),  # above upper boundary
-        ("    ab    ", False),  # spaces are trimmed first
+        ("    ab    ", False),  # spaces are trimmed 
         (None, False),  # wrong type
         (12345, False),  # wrong type
     ],
@@ -107,7 +107,7 @@ def test_description_length(value, ok):
     ],
 )
 def test_criterion_max_partitions(value, ok):
-    """Criterion maxima are whole numbers from 1 to 100."""
+    """Criteria max are whole numbers from 1 to 100."""
     assert accepts(validate_criterion_max, value) is ok
 
 
@@ -117,14 +117,14 @@ def test_criterion_max_partitions(value, ok):
         (-1, False),  # below range
         (0, True),  # lower boundary
         (7, True),  # in range
-        (15, True),  # upper boundary (criterion maximum)
+        (15, True),  # upper boundary (criteria maximum)
         (16, False),  # above range
         (7.5, False),  # not a whole number
         (None, False),  # wrong type
     ],
 )
 def test_mark_partitions_for_criterion_max_15(value, ok):
-    """Marks are whole numbers within the criterion maximum."""
+    """Marks are whole numbers within the criteria maximum."""
     assert accepts(validate_mark, value, 15) is ok
 
 
