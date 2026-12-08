@@ -1,6 +1,6 @@
 """Input checks used by the app and kept separate from the Flask routes."""
 import re
-
+import typing as t
 
 class ValidationError(ValueError):
     """Raised when input breaks a rule. The message is safe to show the user."""
@@ -49,7 +49,7 @@ def validate_description(value):
 
 
 def validate_whole_number(value, label, low, high):
-    # bool is a subclass of int in Python, so exclude it explicitly
+    # bool is a sub class of int in Python, so exclude it explicitly
     if isinstance(value, bool) or not isinstance(value, int):
         raise ValidationError(f"{label} must be a whole number")
     if not low <= value <= high:
